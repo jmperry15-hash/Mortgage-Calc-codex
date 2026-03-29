@@ -35,7 +35,7 @@
         <button id="calculateButton">Calculate Mortgage</button>
       </div>
 
-      <!-- Output section -->
+      <!-- Main results section -->
       <div class="section results">
         <h2>Results</h2>
 
@@ -63,6 +63,36 @@
           <span>Total interest paid</span>
           <strong id="totalInterestPaid">$0.00</strong>
         </div>
+      </div>
+
+      <!-- Yearly amortization section -->
+      <div class="section results">
+        <h2>Yearly Amortization Breakdown</h2>
+
+        <!-- Table gets filled by JavaScript -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Total Paid</th>
+                <th>Principal Paid</th>
+                <th>Interest Paid</th>
+                <th>Principal %</th>
+                <th>Interest %</th>
+              </tr>
+            </thead>
+            <tbody id="amortizationTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Simple chart gets filled by JavaScript -->
+        <h3>Principal vs Interest by Year</h3>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-box principal"></span>Principal %</span>
+          <span class="legend-item"><span class="legend-box interest"></span>Interest %</span>
+        </div>
+        <div id="amortizationChart"></div>
       </div>
     </div>
   </div>

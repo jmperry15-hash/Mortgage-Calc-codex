@@ -1,9 +1,38 @@
-/* Basic page styling */
+/*
+  Professional finance-style theme:
+  - Muted blue/gray palette for a trustworthy look
+  - Clear section structure with subtle borders/shadows
+  - Strong text contrast for readability
+*/
+:root {
+  --bg-top: #eef2f7;
+  --bg-bottom: #e3e8ef;
+  --card-bg: #ffffff;
+  --surface-bg: #f8fafc;
+  --surface-bg-strong: #f2f5f9;
+
+  --text-primary: #172433;
+  --text-secondary: #4e6174;
+  --text-muted: #6b7c8e;
+
+  --border-soft: #d7dfe8;
+  --border-mid: #c4ceda;
+
+  --brand-blue: #2e4f73;
+  --brand-blue-hover: #243f5d;
+  --accent-blue: #4f6f8f;
+  --accent-gray: #8797a8;
+
+  --shadow-card: 0 14px 36px rgba(22, 33, 45, 0.12);
+  --shadow-section: 0 2px 8px rgba(20, 32, 44, 0.06);
+}
+
+/* Page foundation */
 body {
   margin: 0;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #eef4f8, #dfe9f1);
-  color: #1f2933;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+  color: var(--text-primary);
 }
 
 /* Centers the calculator on the page */
@@ -12,107 +41,301 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 32px 20px;
   box-sizing: border-box;
 }
 
-/* Main card for the app */
+/* Main container */
 .card {
   width: 100%;
-  max-width: 520px;
-  background-color: #ffffff;
-  border-radius: 18px;
-  padding: 32px;
-  box-shadow: 0 18px 40px rgba(31, 41, 51, 0.12);
+  max-width: 980px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: var(--shadow-card);
 }
 
+/* Strong visual hierarchy for headings */
 h1 {
   margin-top: 0;
   margin-bottom: 10px;
   font-size: 2rem;
+  letter-spacing: 0.2px;
+  color: #0f1d2d;
 }
 
 .intro {
   margin-top: 0;
-  margin-bottom: 28px;
-  color: #52606d;
-  line-height: 1.5;
+  margin-bottom: 26px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 70ch;
 }
 
-/* Adds space between input and result sections */
+/*
+  Each section gets its own "panel" feel.
+  This creates clear separation between inputs, summary, and amortization.
+*/
 .section {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
+  padding: 18px;
+  background: var(--surface-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow-section);
+}
+
+.section:last-child {
+  margin-bottom: 0;
 }
 
 h2 {
-  font-size: 1.1rem;
-  margin-bottom: 16px;
+  font-size: 1.04rem;
+  margin: 0 0 14px 0;
+  color: #1f3348;
+  letter-spacing: 0.2px;
 }
 
-/* Styles each label */
+h3 {
+  margin-top: 22px;
+  margin-bottom: 10px;
+  font-size: 0.98rem;
+  color: #2d435a;
+}
+
+/* Input labels and fields */
 label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
   font-weight: 600;
+  font-size: 0.93rem;
+  color: #2b3f54;
 }
 
-/* Styles the input fields */
 input {
   width: 100%;
-  padding: 12px 14px;
-  margin-bottom: 16px;
-  border: 1px solid #cbd2d9;
-  border-radius: 10px;
-  font-size: 1rem;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border-mid);
+  border-radius: 8px;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  background-color: #ffffff;
   box-sizing: border-box;
 }
 
-/* Adds a cleaner look when clicking into a field */
 input:focus {
   outline: none;
-  border-color: #2f6fed;
-  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.15);
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(79, 111, 143, 0.16);
 }
 
-/* Main action button */
+/* Professional button style (deep blue, high contrast) */
 button {
   width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  background-color: #1f6feb;
-  color: white;
-  font-size: 1rem;
+  padding: 13px;
+  border: 1px solid #20364f;
+  border-radius: 8px;
+  background-color: var(--brand-blue);
+  color: #ffffff;
+  font-size: 0.98rem;
   font-weight: 700;
+  letter-spacing: 0.2px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 button:hover {
-  background-color: #1557bb;
+  background-color: var(--brand-blue-hover);
+  border-color: #1a3048;
 }
 
-/* Result container styling */
+/* Results container keeps the same panel style */
 .results {
-  background-color: #f8fbfd;
-  border: 1px solid #e4edf3;
-  border-radius: 14px;
-  padding: 18px;
+  background-color: var(--surface-bg);
 }
 
-/* Each result row displays the label and value side by side */
+/* Summary rows */
 .result-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid #e4edf3;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid #dce4ed;
 }
 
 .result-row:last-child {
   border-bottom: none;
 }
 
-strong {
-  color: #102a43;
+.result-row span {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+/* Emphasize key numbers for quick scanning */
+.result-row strong {
+  color: #102438;
+  font-size: 1.02rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-row:first-of-type strong {
+  font-size: 1.16rem;
+  font-weight: 800;
+}
+
+/* Table styling for amortization breakdown */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 740px;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3e9f0;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  text-align: left;
+  background-color: var(--surface-bg-strong);
+  color: #30465d;
+  font-weight: 700;
+}
+
+/* Right-align numeric columns for easier financial comparison */
+th:nth-child(n + 2),
+td:nth-child(n + 2) {
+  text-align: right;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fbfcfe;
+}
+
+tbody tr:hover {
+  background-color: #f3f7fb;
+}
+
+/* Legend uses muted blue/gray tones instead of bright colors */
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-box {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.legend-box.principal {
+  background-color: var(--accent-blue);
+}
+
+.legend-box.interest {
+  background-color: var(--accent-gray);
+}
+
+/* Simple stacked bars for yearly principal/interest percentages */
+#amortizationChart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 66px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.chart-label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.chart-bar {
+  width: 100%;
+  height: 16px;
+  display: flex;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: #e4eaf1;
+  border: 1px solid #d5dee8;
+}
+
+.chart-principal {
+  background-color: var(--accent-blue);
+}
+
+.chart-interest {
+  background-color: var(--accent-gray);
+}
+
+/* Percentage data labels shown to the right of each chart row */
+.chart-values {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Better stacking on smaller screens */
+@media (max-width: 720px) {
+  .card {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.72rem;
+  }
+
+  .section {
+    padding: 14px;
+  }
+
+  .result-row strong {
+    font-size: 0.98rem;
+  }
+
+  .result-row:first-of-type strong {
+    font-size: 1.08rem;
+  }
+
+  .chart-row {
+    grid-template-columns: 58px 1fr;
+  }
+
+  .chart-values {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
 }
