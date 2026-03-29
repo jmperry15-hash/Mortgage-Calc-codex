@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beginner Mortgage Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Main page container -->
+  <div class="page">
+    <!-- Card keeps all content centered and easy to read -->
+    <div class="card">
+      <h1>Beginner Mortgage Calculator</h1>
+      <p class="intro">
+        Enter a few numbers, then click calculate to see your mortgage results.
+      </p>
+
+      <!-- Input section -->
+      <div class="section">
+        <h2>Inputs</h2>
+
+        <label for="homePrice">Home price</label>
+        <input type="number" id="homePrice" placeholder="Example: 400000">
+
+        <label for="downPayment">Down payment</label>
+        <input type="number" id="downPayment" placeholder="Example: 80000">
+
+        <label for="interestRate">Interest rate (annual %)</label>
+        <input type="number" id="interestRate" placeholder="Example: 6.5" step="0.01">
+
+        <label for="loanTermYears">Loan term (years)</label>
+        <input type="number" id="loanTermYears" placeholder="Example: 30">
+
+        <button id="calculateButton">Calculate Mortgage</button>
+      </div>
+
+      <!-- Output section -->
+      <div class="section results">
+        <h2>Results</h2>
+
+        <div class="result-row">
+          <span>Monthly mortgage payment</span>
+          <strong id="monthlyPayment">$0.00</strong>
+        </div>
+
+        <div class="result-row">
+          <span>Annual mortgage payment</span>
+          <strong id="annualPayment">$0.00</strong>
+        </div>
+
+        <div class="result-row">
+          <span>Total mortgage paid</span>
+          <strong id="totalPaid">$0.00</strong>
+        </div>
+
+        <div class="result-row">
+          <span>Total principal paid</span>
+          <strong id="totalPrincipalPaid">$0.00</strong>
+        </div>
+
+        <div class="result-row">
+          <span>Total interest paid</span>
+          <strong id="totalInterestPaid">$0.00</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
